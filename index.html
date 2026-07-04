@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Clear Water Bay to the Real Business World | HKUST Alumni Visual Aid</title>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --bg-2: #111827;
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.14);
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --blue: #38BDF8;
+      --purple: #8B5CF6;
+      --green: #34D399;
+      --amber: #FBBF24;
+      --pink: #F472B6;
+      --line: rgba(248,250,252,0.16);
+      --shadow: 0 30px 90px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 10%, rgba(56,189,248,0.25), transparent 32%),
+                  radial-gradient(circle at 80% 20%, rgba(139,92,246,0.25), transparent 30%),
+                  linear-gradient(135deg, #020617 0%, #0F172A 45%, #111827 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+      z-index: 20;
+      box-shadow: 0 0 24px rgba(56,189,248,0.7);
+    }
+
+    .nav {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(15,23,42,0.58);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      transition: all .25s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover { color: white; background: rgba(255,255,255,0.1); }
+
+    section {
+      position: relative;
+      min-height: 100vh;
+      padding: 120px 7vw 80px;
+      display: flex;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .container { width: min(1180px, 100%); margin: 0 auto; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blue);
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      border-radius: 999px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(48px, 8vw, 108px);
+      line-height: .95;
+      letter-spacing: -0.07em;
+      max-width: 980px;
+    }
+
+    h2 {
+      font-size: clamp(42px, 6vw, 84px);
+      line-height: .98;
+      letter-spacing: -0.055em;
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #F8FAFC 0%, #BAE6FD 36%, #C4B5FD 70%, #FBCFE8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin-top: 28px;
+      font-size: clamp(18px, 2.1vw, 26px);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(14px);
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      color: #E2E8F0;
+    }
+
+    .timeline {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+      max-width: 960px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 31px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(56,189,248,.3), rgba(139,92,246,.7), rgba(244,114,182,.3));
+    }
+
+    .node { position: relative; padding-top: 70px; }
+    .dot {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 0 0 8px rgba(56,189,248,0.1), 0 0 35px rgba(56,189,248,0.7);
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+    .node:nth-child(2) .dot { background: linear-gradient(135deg, var(--purple), var(--pink)); animation-delay: .25s; }
+    .node:nth-child(3) .dot { background: linear-gradient(135deg, var(--green), var(--blue)); animation-delay: .5s; }
+    .node:nth-child(4) .dot { background: linear-gradient(135deg, var(--amber), var(--pink)); animation-delay: .75s; }
+    .year { color: var(--blue); font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+    .role { font-size: 19px; font-weight: 800; }
+    .desc { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 190px; }
+
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: .75; } }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .chapter-num {
+      font-size: clamp(90px, 15vw, 210px);
+      line-height: .8;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(248,250,252,0.25);
+      text-shadow: 0 0 60px rgba(56,189,248,0.15);
+      margin-bottom: 24px;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      min-height: 220px;
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.115), rgba(255,255,255,0.055));
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      transition: transform .28s ease, border-color .28s ease, background .28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -50px -80px auto;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56,189,248,0.28), transparent 70%);
+    }
+    .card:hover { transform: translateY(-8px); border-color: rgba(56,189,248,.45); background: rgba(255,255,255,0.13); }
+    .icon { font-size: 34px; margin-bottom: 26px; display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 22px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.25); }
+    .card p { color: var(--muted); line-height: 1.55; font-size: 15px; }
+
+    .tech-wrap {
+      position: relative;
+      min-height: 520px;
+      border-radius: 40px;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle at center, rgba(56,189,248,.16), transparent 45%), rgba(255,255,255,0.055);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    canvas#network { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .82; }
+    .skill-cloud {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 54px;
+    }
+    .skill {
+      padding: 15px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15,23,42,0.56);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+      font-weight: 800;
+      color: #E0F2FE;
+      animation: float 5s infinite ease-in-out;
+    }
+    .skill:nth-child(2n) { animation-delay: .9s; color: #DDD6FE; }
+    .skill:nth-child(3n) { animation-delay: 1.6s; color: #BBF7D0; }
+    @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+
+    .split { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .panel {
+      padding: 34px;
+      border-radius: 36px;
+      border: 1px solid var(--line);
+      background: linear-gradient(150deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
+      backdrop-filter: blur(18px);
+      min-height: 420px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title { font-size: 26px; font-weight: 900; margin-bottom: 28px; }
+    .list { display: grid; gap: 18px; }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(56,189,248,.25), rgba(139,92,246,.25));
+      font-size: 20px;
+      flex: 0 0 auto;
+    }
+    .item strong { display: block; font-size: 17px; }
+    .item span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+    .quote-section { text-align: center; justify-content: center; }
+    .quote {
+      font-size: clamp(48px, 8vw, 112px);
+      line-height: .98;
+      letter-spacing: -0.075em;
+      font-weight: 950;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .subquote { margin-top: 30px; color: var(--muted); font-size: clamp(18px, 2vw, 27px); }
+    .cta-row { margin-top: 48px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .qr {
+      width: 136px;
+      height: 136px;
+      border-radius: 28px;
+      border: 1px dashed rgba(248,250,252,.35);
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      padding: 16px;
+      text-align: center;
+    }
+    .contact {
+      text-align: left;
+      min-width: 260px;
+      padding: 22px 24px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+    }
+    .contact .name { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+    .contact .small { color: var(--muted); line-height: 1.65; font-size: 14px; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: all .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .12s; }
+    .delay-2 { transition-delay: .24s; }
+    .delay-3 { transition-delay: .36s; }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: .45;
+      animation: drift 14s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .orb.one { width: 220px; height: 220px; background: rgba(56,189,248,.18); top: 18%; right: 7%; }
+    .orb.two { width: 180px; height: 180px; background: rgba(139,92,246,.16); bottom: 10%; left: 5%; animation-delay: 2s; }
+    @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(28px,-32px); } }
+
+    .speaker-note {
+      position: absolute;
+      right: 30px;
+      bottom: 24px;
+      color: rgba(203,213,225,.5);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      section { padding: 90px 24px 70px; }
+      .section-grid { grid-template-columns: 1fr; gap: 34px; }
+      .cards, .split, .timeline { grid-template-columns: 1fr; }
+      .timeline::before { left: 12px; right: auto; top: 20px; bottom: 0; width: 2px; height: calc(100% - 20px); }
+      .node { padding-top: 0; padding-left: 52px; margin-bottom: 28px; }
+      .dot { left: 0; top: 0; }
+      .tech-wrap { min-height: 460px; }
+      .skill-cloud { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav class="nav">
+    <a href="#hero">Opening</a>
+    <a href="#proactive">01 Proactive</a>
+    <a href="#tech">02 Tech</a>
+    <a href="#resilience">03 Position &amp; Mindset</a>
+    <a href="#final">Final</a>
+  </nav>
+
+  <section id="hero">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="container">
+      <div class="eyebrow reveal">HKUST · Alumni Sharing</div>
+      <h1 class="gradient-text reveal delay-1">From Clear Water Bay to the Real Business World</h1>
+      <p class="lead reveal delay-2">Turn your education, skills, positioning, and resilience into lasting career leverage.</p>
+      <div class="hero-meta reveal delay-3">
+        <span class="pill">HKUST MSAC Graduate</span>
+        <span class="pill">Consulting & Operations</span>
+        <span class="pill">Data · AI · Business Transformation</span>
+      </div>
+      <div class="timeline reveal delay-3">
+        <div class="node"><span class="dot"></span><div class="year">01</div><div class="role">HKUST MSAC</div><div class="desc">An intensive preview of the real business world: specialized knowledge, group projects, and career resources.</div></div>
+        <div class="node"><span class="dot"></span><div class="year">02</div><div class="role">First Break into Consulting</div><div class="desc">Turning university platform and network into a career-starting opportunity.</div></div>
+        <div class="node"><span class="dot"></span><div class="year">03</div><div class="role">IQVIA Business Operations Consultant</div><div class="desc">Connecting business strategy, data, operations, and growth in real healthcare projects.</div></div>
+        <div class="node"><span class="dot"></span><div class="year">Aspiring to Be</div><div class="role">AI-driven Strategy &amp; Operations Consultant</div><div class="desc">Connecting business strategy, data insights, and AI capabilities to drive growth and operational efficiency.</div></div>
+      </div>
+    </div>
+    <div class="speaker-note">Visual aid — accompanies speech, not a standalone deck</div>
+  </section>
+
+  <section id="proactive">
+    <div class="container section-grid">
+      <div>
+        <div class="chapter-num reveal">01</div>
+        <div class="eyebrow reveal delay-1">Strategic Proactiveness</div>
+        <h2 class="reveal delay-1">Build Career Leverage</h2>
+        <p class="lead reveal delay-2">Academic performance is the foundation. What truly sets you apart is whether you can proactively turn school resources, industry connections, and professional credentials into workplace credibility.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal delay-1"><div class="icon">🎓</div><h3>Academic Excellence</h3><p>Treat coursework and projects as a rehearsal for real business scenarios, not merely components of your GPA.</p></div>
+        <div class="card reveal delay-2"><div class="icon">🤝</div><h3>Network Early &amp; Intentionally</h3><p>Leverage the Career Center, faculty connections, and Alumni Mixers to turn institutional momentum into career access.</p></div>
+        <div class="card reveal delay-3"><div class="icon">📜</div><h3>Credibility Signals</h3><p>Plan ahead for professional certifications — HKICPA, PMP, and beyond — to build market-recognized credentials.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="container section-grid">
+      <div>
+        <div class="chapter-num reveal">02</div>
+        <div class="eyebrow reveal delay-1">Tech & Data Acumen</div>
+        <h2 class="reveal delay-1">Tools as Leverage</h2>
+        <p class="lead reveal delay-2">Classroom knowledge only becomes business value when applied to real problems. AI and data capabilities are no longer optional — they are the infrastructure of future delivery efficiency.</p>
+      </div>
+      <div class="tech-wrap reveal delay-2">
+        <canvas id="network"></canvas>
+        <div class="skill-cloud">
+          <span class="skill">AI Agents</span>
+          <span class="skill">VS Code</span>
+          <span class="skill">Power BI</span>
+          <span class="skill">Python</span>
+          <span class="skill">HTML</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resilience">
+    <div class="container">
+      <div class="chapter-num reveal">03</div>
+      <div class="eyebrow reveal delay-1">Positioning & Resilience</div>
+      <h2 class="reveal delay-1">Choose Your Arena. Build Your Inner Engine.</h2>
+      <p class="lead reveal delay-2" style="margin-bottom:42px;">A career is a long game. The earlier you define your market position, the more focused your job search becomes. The earlier you build a stable internal engine, the better you navigate high-pressure cycles.</p>
+      <div class="split">
+        <div class="panel reveal delay-2">
+          <div class="panel-title">Career Positioning</div>
+          <div class="list">
+            <div class="item"><div class="badge">🇭🇰</div><div><strong>Hong Kong</strong><span>A gateway to finance, professional services, and international business.</span></div></div>
+            <div class="item"><div class="badge">🇨🇳</div><div><strong>Mainland China</strong><span>Deep industry insights, organizational complexity, and high-growth scenarios.</span></div></div>
+            <div class="item"><div class="badge">🌏</div><div><strong>Global Markets</strong><span>Cross-cultural communication and regional collaboration as long-term assets.</span></div></div>
+          </div>
+        </div>
+        <div class="panel reveal delay-3">
+          <div class="panel-title">Resilience Engine</div>
+          <div class="list">
+            <div class="item"><div class="badge">🏋️</div><div><strong>Strength Training</strong><span>Physical discipline as a psychological anchor in high-pressure cycles.</span></div></div>
+            <div class="item"><div class="badge">⏱️</div><div><strong>Consistency over Sprint</strong><span>Steady rhythms outperform short-term bursts every time.</span></div></div>
+            <div class="item"><div class="badge">♻️</div><div><strong>Sustainable Growth</strong><span>Long-term success belongs to those who can sustain the pace.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="final" class="quote-section">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="container">
+      <div class="eyebrow reveal">Final Message</div>
+      <div class="quote gradient-text reveal delay-1">Sharp in Skills,<br/>Calm in Mindset.</div>
+      <p class="subquote reveal delay-2">Build leverage. Master technology. Find your position.</p>
+      <div class="cta-row reveal delay-3">
+        <div class="qr"><img src="2.jpg" alt="WeChat QR Code" style="width:100%;height:100%;object-fit:contain;border-radius:20px;" /></div>
+        <div class="contact">
+          <div class="name">Jarvis Bu</div>
+          <div class="small">HKUST MSAC Alumnus<br/>Consulting · Operations · Data &amp; AI<br/>WeChat: BJHpersonal<br/><a href="https://www.linkedin.com/in/bujiahao" target="_blank" style="color:var(--blue);text-decoration:none;">LinkedIn ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      progress.style.width = (scrollTop / docHeight * 100) + '%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in'); });
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const canvas = document.getElementById('network');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * devicePixelRatio;
+      canvas.height = rect.height * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      particles = Array.from({ length: Math.floor(rect.width / 12) }, () => ({
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        vx: (Math.random() - .5) * .45,
+        vy: (Math.random() - .5) * .45,
+        r: Math.random() * 1.8 + .9
+      }));
+    }
+    function drawNetwork() {
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      ctx.clearRect(0,0,rect.width,rect.height);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > rect.width) p.vx *= -1;
+        if (p.y < 0 || p.y > rect.height) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle='rgba(186,230,253,.8)'; ctx.fill();
+      });
+      for (let i=0;i<particles.length;i++) {
+        for (let j=i+1;j<particles.length;j++) {
+          const a=particles[i], b=particles[j];
+          const d=Math.hypot(a.x-b.x,a.y-b.y);
+          if (d < 105) {
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+            ctx.strokeStyle = `rgba(139,92,246,${(1-d/105)*.24})`; ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNetwork);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas(); drawNetwork();
+
+    document.addEventListener('keydown', (e) => {
+      const sections = [...document.querySelectorAll('section')];
+      const current = sections.findIndex(s => Math.abs(s.getBoundingClientRect().top) < window.innerHeight / 2);
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        const next = Math.min(current + 1, sections.length - 1);
+        sections[next].scrollIntoView({ behavior: 'smooth' });
+      }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        const prev = Math.max(current - 1, 0);
+        sections[prev].scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  </script>
+</body>
+</html>
